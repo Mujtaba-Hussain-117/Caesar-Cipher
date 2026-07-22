@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Caesar Cipher</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<div class="motes" id="motes"></div>
+
+<main class="card">
+
+    <!-- Header -->
+
+    <header class="header">
+
+        <span class="kicker">
+            Shift Cipher · Since 44 BCE
+        </span>
+
+        <div class="laurel">
+            🏛️
+        </div>
+
+        <h1>CAESAR CIPHER</h1>
+
+        <p class="subtitle">
+            Turn plain words into a private code — and back again.
+        </p>
+
+    </header>
+
+
+    <div class="rule"></div>
+
+
+    <!-- Cipher Wheel -->
+
+    <section class="disc-wrap">
+
+        <div class="disc-pointer"></div>
+
+        <svg
+            class="disc"
+            id="disc-svg"
+            viewBox="0 0 340 340"
+            role="slider"
+            tabindex="0"
+            aria-label="Cipher shift dial"
+            aria-valuemin="0"
+            aria-valuemax="25"
+            aria-valuenow="3"
+        >
+
+            <circle
+                class="ring-line"
+                cx="170"
+                cy="170"
+                r="150"
+            ></circle>
+
+            <circle
+                class="ring-line"
+                cx="170"
+                cy="170"
+                r="118"
+            ></circle>
+
+            <circle
+                class="ring-line"
+                cx="170"
+                cy="170"
+                r="102"
+            ></circle>
+
+            <g id="ticks"></g>
+
+            <g id="outer-ring"></g>
+
+            <g id="inner-ring"></g>
+
+            <circle
+                class="medallion"
+                cx="170"
+                cy="170"
+                r="46"
+            ></circle>
+
+            <text
+                class="medallion-mark"
+                x="170"
+                y="171"
+            >
+                SPQR
+            </text>
+
+        </svg>
+
+
+        <div class="disc-caption">
+
+            <span>
+                Plain <b>A</b> becomes
+            </span>
+
+            <span
+                class="pill"
+                id="mapping-pill"
+            >
+                D
+            </span>
+
+        </div>
+
+
+        <div class="drag-hint">
+
+            ↕ Drag the ring, or use the slider below
+
+        </div>
+
+    </section>
+
+
+    <!-- Tabs -->
+
+    <div
+        class="tabs"
+        id="tabs"
+    >
+
+        <div class="tab-indicator"></div>
+
+        <button
+            class="tab active"
+            id="tab-encrypt"
+            type="button"
+        >
+            🔒 ENCRYPT
+        </button>
+
+        <button
+            class="tab"
+            id="tab-decrypt"
+            type="button"
+        >
+            🔓 DECRYPT
+        </button>
+
+    </div>
+
+
+    <!-- Message -->
+
+    <div class="field">
+
+        <label
+            class="eyebrow"
+            for="message"
+        >
+            Your Message
+        </label>
+
+        <textarea
+            id="message"
+            placeholder="Write what you want to hide..."
+        ></textarea>
+
+    </div>
+
+
+    <!-- Shift -->
+
+    <div class="field">
+
+        <label
+            class="eyebrow"
+            for="shift"
+        >
+            The Shift
+        </label>
+
+        <div class="shift-row">
+
+            <input
+                type="range"
+                id="shift"
+                min="0"
+                max="25"
+                value="3"
+            >
+
+            <input
+                type="number"
+                class="shift-badge"
+                id="shift-number"
+                min="0"
+                max="25"
+                value="3"
+            >
+
+        </div>
+
+    </div>
+
+
+    <!-- Process Button -->
+
+    <button
+        class="seal-btn"
+        id="run-btn"
+        type="button"
+    >
+
+        ⚔️
+
+        <span id="run-label">
+            Seal the Message
+        </span>
+
+    </button>
+
+
+    <!-- Result -->
+
+    <section class="result-panel">
+
+        <div class="result-head">
+
+            <label class="eyebrow">
+                Result
+            </label>
+
+            <button
+                class="copy-btn"
+                id="copy-btn"
+                type="button"
+            >
+
+                📋
+
+                <span id="copy-label">
+                    Copy
+                </span>
+
+            </button>
+
+        </div>
+
+
+        <div
+            class="result-text placeholder"
+            id="result"
+        >
+            Your sealed message will appear here.
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <p class="footer-note">
+
+        A two-thousand-year-old trick, still keeping secrets.
+
+    </p>
+    
+    <div class="creator-name">
+         Crafted by <span>Mujtaba</span>
+    </div>    
+</main>
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}"
+></script>
+
+</body>
+
+</html>
